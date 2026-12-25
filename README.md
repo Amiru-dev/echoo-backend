@@ -2,17 +2,21 @@
 
 ## Configuration
 
-The database password is **not** stored in this repository.
+Database credentials are **not** stored in this repository.
 
-Before running the project, set the `DB_PASSWORD` environment variable for the
-process that runs the app server (e.g. NetBeans / GlassFish):
+Copy `.env.example` to `.env` in the project root (next to `build.xml`) and fill
+in your local database credentials:
 
 ```
+DB_URL=jdbc:mysql://localhost:3306/echoo?useSSL=false&allowPublicKeyRetrieval=true
+DB_USERNAME=root
 DB_PASSWORD=your-mysql-password
 ```
 
-To connect to a non-local database or a different user, also override
-`hibernate.connection.url` / `hibernate.connection.username` in
-`src/java/hibernate.cfg.xml`. `src/java/util/HibernateUtil.java` injects the
-password at runtime from `DB_PASSWORD` (or the `-Ddb.password` JVM system
-property).
+`.env` is listed in `.gitignore` and must never be committed.
+
+At startup, `src/java/util/EnvLoader.java` looks for `.env` in the project root
+(via the working directory / compiled classes ancestors), and
+`src/java/util/HibernateUtil.java` injects `DB_URL`, `DB_USERNAME` and
+`DB_PASSWORD` into the Hibernate configuration. `DB_URL` and `DB_USERNAME` are
+optional; values from `hibernate.cfg.xml` are used when they are omitted.

@@ -32,6 +32,11 @@ nbproject/private/
 web/profile-images/
 web/status-images/
 
+# Local environment file (contains secrets)
+.env
+.env.*
+!.env.example
+
 # Local database dumps / Workbench files
 *.sql
 *.mwb
