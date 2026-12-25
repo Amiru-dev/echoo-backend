@@ -39,4 +39,8 @@ web/status-images/
 
 # Local database dumps / Workbench files
 *.sql
+!db/schema.sql
 *.mwb
+
+# Project dependencies are committed so a fresh clone builds in NetBeans
+!lib/*.jar
